@@ -1,6 +1,6 @@
 name: Grade API CI
 
-"on":
+on:
   push:
     branches: [main]
   pull_request:
@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node.js 24
         uses: actions/setup-node@v4
@@ -24,6 +26,11 @@ jobs:
 
       - name: Build application
         run: npm run build
+
+      - name: Start server
+        run: |
+          npm start &
+          sleep 3
 
       - name: Run API tests
         run: npm test
@@ -45,4 +52,3 @@ jobs:
             dist/grade.cjs
             dist/revision.txt
           if-no-files-found: error
-
