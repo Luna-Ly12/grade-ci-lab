@@ -23,11 +23,9 @@ jobs:
           name: newman-report
           path: newman.xml
 
-      - name: Deliver tested application
-        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+           - name: Save Newman report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: grade-api-${{ github.sha }}
-          path: |
-            grade.cjs
-            revision.txt
+          name: newman-report
+          path: reports/newman.xml
